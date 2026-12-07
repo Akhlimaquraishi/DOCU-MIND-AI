@@ -1,0 +1,35 @@
+services:
+  ollama:
+    image: ollama/ollama:0.40.21
+    restart: unless-stopped
+    volumes:
+      - ollama_models:/root/.ollama
+    # Keep Ollama internal to this Compose network.
+
+  documind:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      OLLAMA_URL: "${OLLAMA_URL:-http://ollama:11434}"
+      OLLAMA_MODEL: qwen2.5:3b
+      OLLAMA_EMBED_MODEL: nomic-embed-text
+      DOCUMIND_ENV: "${DOCUMIND_ENV:-development}"
+      DOCUMIND_DEBUG: "${DOCUMIND_DEBUG:-false}"
+      DOCUMIND_ALLOW_REGISTRATION: "${DOCUMIND_ALLOW_REGISTRATION:-true}"
+      DOCUMIND_DATABASE_PATH: /data/documind.db
+      DOCUMIND_UPLOAD_DIR: /uploads
+      DOCUMIND_COOKIE_SECURE: "${DOCUMIND_COOKIE_SECURE:-false}"
+      DOCUMIND_SESSION_DAYS: "${DOCUMIND_SESSION_DAYS:-14}"
+      DOCUMIND_CORS_ORIGINS: "${DOCUMIND_CORS_ORIGINS:-http://127.0.0.1:8001,http://localhost:8001}"
+    volumes:
+      - documind_data:/data
+      - documind_uploads:/uploads
+
+volumes:
+  ollama_models:
+  documind_data:
+  documind_uploads:

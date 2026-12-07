@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Document Chat — DocuMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#8CA8FF',
+        'on-secondary': '#00174B',
+        'secondary-container': '#33467E',
+        'on-secondary-container': '#DBE1FF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#11131B',
+        'on-background': '#E1E2ED',
+        'surface': '#11131B',
+        'surface-dim': '#11131B',
+        'surface-bright': '#373942',
+        'surface-container-lowest': '#0C0E16',
+        'surface-container-low': '#191B23',
+        'surface-container': '#1D1F27',
+        'surface-container-high': '#282A32',
+        'surface-container-highest': '#32343D',
+        'on-surface': '#E1E2ED',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#E1E2ED',
+        'inverse-on-surface': '#2E3039',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="w-60 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-5 flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">DocuMind AI</span>
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Personal workspace</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../main_dashboard/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../document_library/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Document Library</span>
+          </a>
+          <a href="../pdf_upload/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Upload PDF</span>
+          </a>
+          <a href="../ai_document_chat/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg">AI Document Chat</span>
+          </a>
+          <a href="../settings_and_user_profile/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-4">
+        <div class="p-3 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Document Storage</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">On this device</span>
+          </div>
+          
+        </div>
+
+        <a href="../settings_and_user_profile/code.html" class="flex items-center gap-3 p-2 rounded hover:bg-surface-container transition-colors duration-state-change">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='64' fill='%23273449'/%3E%3Ctext x='64' y='74' text-anchor='middle' fill='%23dce2f0' font-size='46' font-family='sans-serif'%3EDM%3C/text%3E%3C/svg%3E" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-outline-variant">
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">DocuMind user</span>
+            <span class="font-body text-body-sm text-outline truncate" data-design-text-token="body-sm">Personal workspace</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar (Shell Parity) -->
+      <header class="h-16 px-8 border-b border-outline-variant bg-surface flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AI Document Chat</h1>
+          <span id="ollama-status" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm" role="status" aria-live="polite">
+            <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+            <span>Checking Ollama...</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-md">Quick search</span>
+            <span class="font-mono text-mono-sm text-outline ml-2" data-design-text-token="mono-sm">⌘K</span>
+          </button>
+          
+          <a href="../pdf_upload/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Upload PDF</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Split-Pane Intelligence Workspace -->
+      <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-w-0">
+        <!-- LEFT PANEL: Document Preview Panel -->
+        <section aria-label="Document preview" class="lg:col-span-6 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col">
+          <!-- PDF Viewer Toolbar -->
+          <div class="px-5 py-3 bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-primary text-[20px] shrink-0" aria-hidden="true">picture_as_pdf</span>
+              <span id="selected-document-title" class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">Loading document...</span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <!-- Page Controls -->
+              <div class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container border border-outline-variant">
+                <button type="button" aria-label="Previous page" onclick="changePreviewPage(-1)" class="text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <span id="pdf-page-indicator" class="font-mono text-mono-sm text-on-surface px-1.5 tabular-nums" data-design-text-token="mono-sm">Page - / -</span>
+                <button type="button" aria-label="Next page" onclick="changePreviewPage(1)" class="text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+
+              <!-- Zoom Controls -->
+              <div class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container border border-outline-variant">
+                <button type="button" aria-label="Zoom out" class="text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_out</span>
+                </button>
+                <span class="font-mono text-mono-sm text-on-surface-variant px-1 tabular-nums" data-design-text-token="mono-sm">100%</span>
+                <button type="button" aria-label="Zoom in" class="text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+                </button>
+              </div>
+
+              <a href="../document_details/code.html" aria-label="Document details" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- PDF Page Canvas -->
+          <div id="pdf-preview" class="flex-1 p-6 overflow-y-auto flex flex-col gap-6 bg-surface-container-lowest" aria-live="polite">
+            <p class="font-body text-body-md text-on-surface-variant">Loading selected document...</p>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: AI Conversation Panel -->
+        <section aria-label="AI conversation" class="lg:col-span-6 bg-surface flex flex-col justify-between">
+          <!-- Chat History & Thread Header -->
+          <div class="px-6 py-3 bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">history</span>
+              <select id="document-select" aria-label="Select one or more documents to chat about" title="Hold Ctrl while clicking to select multiple documents" multiple size="1" class="max-w-[22rem] min-w-40 rounded bg-surface-container border border-outline-variant px-3 py-1.5 text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" disabled>
+                <option>Loading documents...</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="conversation-select" aria-label="Conversation history" class="max-w-40 rounded bg-surface-container border border-outline-variant px-2 py-1.5 text-label-sm text-on-surface"><option value="">New conversation</option></select>
+              <button id="new-chat-button" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md">New Chat</span>
+              </button>
+              <button id="rename-chat-button" type="button" class="px-2 py-1 rounded border border-outline-variant text-label-sm text-on-surface" title="Rename conversation">Rename</button>
+              <button id="clear-chat-button" type="button" class="px-2 py-1 rounded border border-outline-variant text-label-sm text-on-surface" title="Clear messages">Clear</button>
+              <button id="delete-chat-button" type="button" class="px-2 py-1 rounded border border-error/50 text-label-sm text-error" title="Delete conversation">Delete</button>
+            </div>
+          </div>
+
+          <!-- Conversation Messages -->
+          <div id="chat-messages" class="flex-1 p-6 overflow-y-auto flex flex-col gap-6" role="log" aria-live="polite">
+            <p id="chat-empty-state" class="font-body text-body-md text-on-surface-variant">Select an uploaded document to start a chat.</p>
+          </div>
+
+          <!-- Message Input & Suggested Prompts -->
+          <div class="p-5 bg-surface-container-low border-t border-outline-variant flex flex-col gap-3">
+            <!-- Quick Follow-up Chips -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="fillPrompt(&#39;Summarize the main points across all selected documents, grouping each point by its source document and citing pages.&#39;)" class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant hover:border-primary font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                Summarize selected documents
+              </button>
+              <button type="button" onclick="fillPrompt(&#39;What dates or deadlines are stated?&#39;)" class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant hover:border-primary font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                Find dates and deadlines
+              </button>
+              <button type="button" onclick="fillPrompt(&#39;Compare the selected documents. Explain their main similarities and differences using only retrieved evidence and cite the source filename and page for each point.&#39;)" class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant hover:border-primary font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">
+                Compare selected documents
+              </button>
+            </div>
+
+            <!-- Composer Box -->
+            <p id="chat-status" class="font-body text-body-sm text-on-surface-variant" role="status" aria-live="polite"></p>
+            <form id="chat-form" class="flex items-end gap-3 bg-surface-container-lowest border border-outline-variant focus-within:border-primary rounded-md p-2.5">
+              <textarea id="chat-input" rows="2" placeholder="Ask a question about the selected document..." class="flex-1 bg-transparent border-0 resize-none text-body-md text-on-surface placeholder:text-outline focus:ring-0 p-1.5" disabled></textarea>
+              <button id="chat-send" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" disabled class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Ask DocuMind</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/chat.js"></script>
+  
+
+
+
+<script src="/assets/app.js"></script></body></html>

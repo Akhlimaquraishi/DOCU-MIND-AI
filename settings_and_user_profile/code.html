@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings and User Profile — DocuMind AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#8CA8FF',
+        'on-secondary': '#00174B',
+        'secondary-container': '#33467E',
+        'on-secondary-container': '#DBE1FF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FDE68A',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#11131B',
+        'on-background': '#E1E2ED',
+        'surface': '#11131B',
+        'surface-dim': '#11131B',
+        'surface-bright': '#373942',
+        'surface-container-lowest': '#0C0E16',
+        'surface-container-low': '#191B23',
+        'surface-container': '#1D1F27',
+        'surface-container-high': '#282A32',
+        'surface-container-highest': '#32343D',
+        'on-surface': '#E1E2ED',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#E1E2ED',
+        'inverse-on-surface': '#2E3039',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail (Shell Parity) -->
+    <aside class="w-60 shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-5 flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">DocuMind AI</span>
+            <span class="font-label text-label-sm text-outline" data-design-text-token="label-sm">Personal workspace</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <a href="../main_dashboard/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../document_library/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Document Library</span>
+          </a>
+          <a href="../pdf_upload/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Upload PDF</span>
+          </a>
+          <a href="../ai_document_chat/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg">AI Document Chat</span>
+          </a>
+          <a href="../settings_and_user_profile/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-4">
+        <div class="p-3 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Document Storage</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">On this device</span>
+          </div>
+          
+        </div>
+
+        <a href="../settings_and_user_profile/code.html" class="flex items-center gap-3 p-2 rounded hover:bg-surface-container transition-colors duration-state-change">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='64' fill='%23273449'/%3E%3Ctext x='64' y='74' text-anchor='middle' fill='%23dce2f0' font-size='46' font-family='sans-serif'%3EDM%3C/text%3E%3C/svg%3E" alt="Elena Vance" class="w-8 h-8 rounded-full object-cover border border-outline-variant">
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">DocuMind user</span>
+            <span class="font-body text-body-sm text-outline truncate" data-design-text-token="body-sm">Personal workspace</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header Bar (Shell Parity) -->
+      <header class="h-16 px-8 border-b border-outline-variant bg-surface flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Settings &amp; Profile</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-md">Quick search</span>
+            <span class="font-mono text-mono-sm text-outline ml-2" data-design-text-token="mono-sm">⌘K</span>
+          </button>
+          
+          <a href="../pdf_upload/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Upload PDF</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Settings Main Content -->
+      <main class="flex-1 p-8 max-w-4xl w-full mx-auto flex flex-col gap-6">
+        <!-- Profile Identity Block -->
+        <section class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='64' fill='%23273449'/%3E%3Ctext x='64' y='74' text-anchor='middle' fill='%23dce2f0' font-size='46' font-family='sans-serif'%3EDM%3C/text%3E%3C/svg%3E" alt="Elena Vance" class="w-16 h-16 rounded-full object-cover border border-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm" data-user-name>Loading profile?</h2>
+              <p data-user-profile-line class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Loading profile?</p>
+              <span class="inline-flex items-center gap-1.5 self-start mt-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Personal workspace</span>
+            </div>
+          </div>
+          
+        </section>
+
+        <!-- Account Information Form -->
+        <section class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+          <header class="border-b border-outline-variant pb-3">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Profile Information</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Update your personal details and workspace role.</p>
+          </header>
+
+          <form id="profile-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full name</span>
+              <input type="text" name="full_name" required minlength="2" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Job title</span>
+              <input type="text" name="job_title" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 md:col-span-2">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Work email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-outline text-[18px] absolute left-3 pointer-events-none">mail</span>
+                <input type="email" name="email" required class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </label>
+
+            <div class="md:col-span-2 flex justify-end pt-2">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Save Changes</span>
+              </button>
+            </div>
+          </form>
+          <p id="profile-status" class="font-body text-body-sm text-on-surface-variant" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- AI & Citation Preferences -->
+        <section class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <header class="border-b border-outline-variant pb-3">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">AI &amp; Citation Preferences</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Control how DocuMind AI retrieves passages and formats answers.</p>
+          </header>
+
+          <div class="flex items-center justify-between gap-4 py-2">
+            <div>
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Strict Citation Mode</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Only generate claims directly backed by an indexed PDF page passage.</p>
+            </div>
+            <input id="preference-strict-citations" type="checkbox" checked class="rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary">
+          </div>
+
+          <div class="flex items-center justify-between gap-4 py-2 border-t border-outline-variant">
+            <div>
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Auto-Scroll PDF on Citation Click</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Smoothly jump the left preview pane when selecting an inline citation badge.</p>
+            </div>
+            <input id="preference-auto-scroll" type="checkbox" checked class="rounded-sm bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-primary">
+          </div>
+        </section>
+
+        <p id="preferences-status" class="font-body text-body-sm text-on-surface-variant" role="status" aria-live="polite"></p>
+
+        <section class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <header class="border-b border-outline-variant pb-3"><h2 class="font-headline text-headline-sm text-on-surface">Change Password</h2><p class="font-body text-body-sm text-on-surface-variant">Use at least 12 characters.</p></header>
+          <form id="password-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-on-surface">Current password</span><input name="current_password" type="password" required autocomplete="current-password" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-md text-on-surface">New password</span><input name="new_password" type="password" required minlength="12" autocomplete="new-password" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></label>
+            <button type="submit" class="md:col-span-2 justify-self-end px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">Update Password</button>
+          </form><p id="password-status" class="font-body text-body-sm text-on-surface-variant" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Local AI Service -->
+        <section class="bg-surface-container-low border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Local AI Service</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Connection status for the private Ollama models used by DocuMind AI.</p>
+            </div>
+          </header>
+          <p id="settings-ollama-status" class="font-body text-body-md text-on-surface-variant" role="status" aria-live="polite">Checking local AI service?</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Chat model: qwen2.5:3b ? Embedding model: nomic-embed-text</p>
+        </section>
+
+        <!-- Isolated Destructive Zone -->
+        <section class="bg-surface-container-low border border-error/40 rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-sm text-error" data-design-text-token="headline-sm">Danger Zone</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sign out of your DocuMind AI account on this device.</p>
+          </div>
+          <a data-logout href="../login_and_sign_up/code.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-error-container text-on-error-container font-label text-label-md hover:opacity-90 transition-opacity shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Sign Out</span>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+<script src="/assets/app.js"></script></body></html>
